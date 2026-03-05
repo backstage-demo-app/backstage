@@ -1,0 +1,188 @@
+---
+# Organization structure for Backstage Demo
+# Top-level engineering organization
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: engineering
+  description: Engineering Department
+spec:
+  type: department
+  profile:
+    displayName: Engineering
+    email: engineering@demo.company.com
+  children: [paybusters, stargate, v-kings]
+
+---
+# ============================================================
+# Team: PayBusters — Payment processing domain
+# ============================================================
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: paybusters
+  description: Payment processing team — owns payment-service
+spec:
+  type: team
+  profile:
+    displayName: PayBusters
+    email: paybusters@demo.company.com
+    picture: https://api.dicebear.com/7.x/identicon/svg?seed=paybusters
+  parent: engineering
+  children: []
+  members: [sarah-chen, alex-rivera, jordan-kim]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: sarah-chen
+  description: Engineering Manager — PayBusters
+spec:
+  profile:
+    displayName: Sarah Chen
+    email: sarah.chen@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=sarah-chen
+  memberOf: [paybusters]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: alex-rivera
+  description: Senior Backend Developer — PayBusters
+spec:
+  profile:
+    displayName: Alex Rivera
+    email: alex.rivera@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=alex-rivera
+  memberOf: [paybusters]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: jordan-kim
+  description: Backend Developer — PayBusters
+spec:
+  profile:
+    displayName: Jordan Kim
+    email: jordan.kim@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=jordan-kim
+  memberOf: [paybusters]
+
+---
+# ============================================================
+# Team: Stargate — API Gateway & Integration domain
+# ============================================================
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: stargate
+  description: API Gateway team — owns gateway-service
+spec:
+  type: team
+  profile:
+    displayName: Stargate
+    email: stargate@demo.company.com
+    picture: https://api.dicebear.com/7.x/identicon/svg?seed=stargate
+  parent: engineering
+  children: []
+  members: [mike-oconnor, priya-sharma, lucas-berg]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: mike-oconnor
+  description: Engineering Manager — Stargate
+spec:
+  profile:
+    displayName: Mike O'Connor
+    email: mike.oconnor@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=mike-oconnor
+  memberOf: [stargate]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: priya-sharma
+  description: Senior Backend Developer — Stargate
+spec:
+  profile:
+    displayName: Priya Sharma
+    email: priya.sharma@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=priya-sharma
+  memberOf: [stargate]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: lucas-berg
+  description: Backend Developer — Stargate
+spec:
+  profile:
+    displayName: Lucas Berg
+    email: lucas.berg@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=lucas-berg
+  memberOf: [stargate]
+
+---
+# ============================================================
+# Team: V-Kings — Frontend & UI domain
+# ============================================================
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: v-kings
+  description: Frontend team — owns storefront-ui
+spec:
+  type: team
+  profile:
+    displayName: V-Kings
+    email: v-kings@demo.company.com
+    picture: https://api.dicebear.com/7.x/identicon/svg?seed=v-kings
+  parent: engineering
+  children: []
+  members: [elena-volkov, david-park, nina-santos]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: elena-volkov
+  description: Engineering Manager — V-Kings
+spec:
+  profile:
+    displayName: Elena Volkov
+    email: elena.volkov@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=elena-volkov
+  memberOf: [v-kings]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: david-park
+  description: Senior Frontend Developer — V-Kings
+spec:
+  profile:
+    displayName: David Park
+    email: david.park@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=david-park
+  memberOf: [v-kings]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: nina-santos
+  description: Frontend Developer — V-Kings
+spec:
+  profile:
+    displayName: Nina Santos
+    email: nina.santos@demo.company.com
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=nina-santos
+  memberOf: [v-kings]

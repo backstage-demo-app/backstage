@@ -1,0 +1,11 @@
+site_name: Demo Platform Overview
+site_description: Overview documentation for the Backstage Demo Platform
+
+nav:
+  - Home: index.md
+  - Teams: teams.md
+  - Services: services.md
+  - Templates: templates.md
+
+plugins:
+  - techdocs-core

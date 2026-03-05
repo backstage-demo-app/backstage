@@ -1,0 +1,107 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: react-service-template
+  title: React Frontend Service
+  description: |
+    Create a modern React frontend application with Vite, TypeScript,
+    GitHub Actions CI/CD, TechDocs, and automatic Backstage catalog registration.
+  tags:
+    - react
+    - typescript
+    - vite
+    - frontend
+    - recommended
+  links:
+    - title: React Documentation
+      url: https://react.dev
+    - title: Vite Documentation
+      url: https://vitejs.dev
+spec:
+  owner: group:engineering
+  type: website
+
+  parameters:
+    - title: Service Details
+      required:
+        - name
+        - owner
+        - description
+      properties:
+        name:
+          title: Application Name
+          type: string
+          description: Unique name for the frontend app (lowercase, hyphens allowed)
+          ui:autofocus: true
+          pattern: '^[a-z][a-z0-9-]*$'
+          ui:options:
+            rows: 1
+        description:
+          title: Description
+          type: string
+          description: A short description of what this application does
+        owner:
+          title: Owner Team
+          type: string
+          description: The team that will own this application
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+              spec.type: team
+        port:
+          title: Dev Server Port
+          type: number
+          description: Port for the Vite dev server
+          default: 3001
+
+    - title: Repository Configuration
+      required:
+        - repoUrl
+      properties:
+        repoUrl:
+          title: Repository Location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+            allowedOwners:
+              - backstage-demo-app
+
+  steps:
+    - id: fetch-base
+      name: Fetch Base Template
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          port: ${{ parameters.port }}
+          repoUrl: ${{ parameters.repoUrl }}
+
+    - id: publish
+      name: Publish to GitHub
+      action: publish:github
+      input:
+        description: ${{ parameters.description }}
+        repoUrl: ${{ parameters.repoUrl }}
+        defaultBranch: main
+        repoVisibility: public
+
+    - id: register
+      name: Register in Catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: '/catalog-info.yaml'
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Open in Catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}

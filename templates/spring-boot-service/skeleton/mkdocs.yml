@@ -1,0 +1,10 @@
+site_name: ${{ values.name }}
+site_description: Documentation for ${{ values.name }}
+
+nav:
+  - Home: index.md
+  - API Reference: api.md
+  - Architecture: architecture.md
+
+plugins:
+  - techdocs-core
