@@ -25,6 +25,11 @@ backend:
     origin: http://localhost:3000
     methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
     credentials: true
+  reading:
+    allow:
+      - host: localhost:8080
+      - host: localhost:8081
+      - host: localhost:3001
   # This is for local development only, it is not recommended to use this in production
   # The production database configuration is stored in app-config.production.yaml
   database:
@@ -68,6 +73,10 @@ auth:
   providers:
     # See https://backstage.io/docs/auth/guest/provider
     guest: {}
+    github:
+      development:
+        clientId: ${AUTH_GITHUB_CLIENT_ID}
+        clientSecret: ${AUTH_GITHUB_CLIENT_SECRET}
 
 scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
@@ -78,6 +87,17 @@ catalog:
     pullRequestBranchName: backstage-integration
   rules:
     - allow: [Component, System, API, Resource, Location]
+  providers:
+    github:
+      backstageDemoOrg:
+        organization: 'backstage-demo-app'
+        catalogPath: '/catalog-info.yaml'
+        filters:
+          branch: 'main'
+          repository: '.*'
+        schedule:
+          frequency: { minutes: 5 }
+          timeout: { minutes: 3 }
   locations:
     # Organization: teams and users
     - type: file
@@ -85,11 +105,11 @@ catalog:
       rules:
         - allow: [User, Group]
 
-    # APIs and System
+    # System definition
     - type: file
       target: ../../catalog/apis.yaml
       rules:
-        - allow: [API, System]
+        - allow: [System]
 
     # Software Templates
     - type: file
