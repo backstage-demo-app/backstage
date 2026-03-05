@@ -29,7 +29,7 @@ storefront-ui ──consumes──▶ gateway-api
 - **Description:** Core payment processing microservice handling transactions, refunds, and payment method management
 - **Provides API:** `payment-api` (OpenAPI)
 - **Key Endpoints:** `/api/payments`, `/api/payments/{id}`, `/api/payments/{id}/refund`
-- **Repository:** [backstage-demo-app/payment-service](https://github.com/backstage-demo-app/payment-service)
+- **Repository:** View in Backstage Catalog → payment-service
 
 ## gateway-service
 
@@ -37,14 +37,14 @@ storefront-ui ──consumes──▶ gateway-api
 - **Provides API:** `gateway-api` (OpenAPI)
 - **Consumes API:** `payment-api`
 - **Key Endpoints:** `/api/health`, `/api/routes`, proxied payment routes
-- **Repository:** [backstage-demo-app/gateway-service](https://github.com/backstage-demo-app/gateway-service)
+- **Repository:** View in Backstage Catalog → gateway-service
 
 ## storefront-ui
 
 - **Description:** Customer-facing storefront web application with product browsing and checkout
 - **Consumes API:** `gateway-api`
 - **Key Pages:** Home, Products, Cart, Checkout
-- **Repository:** [backstage-demo-app/storefront-ui](https://github.com/backstage-demo-app/storefront-ui)
+- **Repository:** View in Backstage Catalog → storefront-ui
 
 ## APIs
 

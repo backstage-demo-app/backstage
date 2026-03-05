@@ -59,6 +59,24 @@ spec:
           type: number
           description: Port the service will listen on
           default: 8080
+        system:
+          title: System
+          type: string
+          description: The system this service belongs to
+          ui:field: EntityPicker
+          ui:options:
+            catalogFilter:
+              kind: System
+            defaultKind: System
+        lifecycle:
+          title: Lifecycle
+          type: string
+          description: Initial lifecycle stage of the service
+          default: experimental
+          enum:
+            - experimental
+            - production
+            - deprecated
 
     - title: Repository Configuration
       required:
@@ -73,6 +91,15 @@ spec:
               - github.com
             allowedOwners:
               - backstage-demo-app
+        repoVisibility:
+          title: Repository Visibility
+          type: string
+          description: Visibility of the GitHub repository
+          default: public
+          enum:
+            - public
+            - private
+            - internal
 
   steps:
     - id: fetch-base
@@ -86,6 +113,8 @@ spec:
           owner: ${{ parameters.owner }}
           javaVersion: ${{ parameters.javaVersion }}
           port: ${{ parameters.port }}
+          system: ${{ parameters.system }}
+          lifecycle: ${{ parameters.lifecycle }}
           repoUrl: ${{ parameters.repoUrl }}
 
     - id: publish
@@ -95,7 +124,7 @@ spec:
         description: ${{ parameters.description }}
         repoUrl: ${{ parameters.repoUrl }}
         defaultBranch: main
-        repoVisibility: public
+        repoVisibility: ${{ parameters.repoVisibility }}
 
     - id: register
       name: Register in Catalog

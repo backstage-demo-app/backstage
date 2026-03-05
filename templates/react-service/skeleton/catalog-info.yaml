@@ -12,6 +12,6 @@ metadata:
       icon: github
 spec:
   type: website
-  lifecycle: experimental
+  lifecycle: ${{ values.lifecycle }}
   owner: ${{ values.owner }}
-  system: demo-platform
+  system: ${{ values.system }}

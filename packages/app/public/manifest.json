@@ -1,6 +1,6 @@
 {
-  "short_name": "Backstage",
-  "name": "Backstage",
+  "short_name": "Backstage Demo",
+  "name": "Backstage Demo Platform",
   "icons": [
     {
       "src": "favicon.ico",

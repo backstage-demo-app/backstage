@@ -4,6 +4,8 @@ import HomeIcon from '@material-ui/icons/Home';
 import ExtensionIcon from '@material-ui/icons/Extension';
 import LibraryBooks from '@material-ui/icons/LibraryBooks';
 import CreateComponentIcon from '@material-ui/icons/AddCircleOutline';
+import PeopleIcon from '@material-ui/icons/People';
+import PersonIcon from '@material-ui/icons/Person';
 import LogoFull from './LogoFull';
 import LogoIcon from './LogoIcon';
 import {
@@ -26,7 +28,6 @@ import {
 import MenuIcon from '@material-ui/icons/Menu';
 import SearchIcon from '@material-ui/icons/Search';
 import { MyGroupsSidebarItem } from '@backstage/plugin-org';
-import GroupIcon from '@material-ui/icons/People';
 import { NotificationsSidebarItem } from '@backstage/plugin-notifications';
 
 const useSidebarLogoStyles = makeStyles({
@@ -71,11 +72,22 @@ export const Root = ({ children }: PropsWithChildren<{}>) => (
         <MyGroupsSidebarItem
           singularTitle="My Group"
           pluralTitle="My Groups"
-          icon={GroupIcon}
+          icon={PeopleIcon}
         />
         <SidebarItem icon={ExtensionIcon} to="api-docs" text="APIs" />
         <SidebarItem icon={LibraryBooks} to="docs" text="Docs" />
         <SidebarItem icon={CreateComponentIcon} to="create" text="Create..." />
+        <SidebarDivider />
+        <SidebarItem
+          icon={PeopleIcon}
+          to="catalog?filters[kind]=group"
+          text="Teams"
+        />
+        <SidebarItem
+          icon={PersonIcon}
+          to="catalog?filters[kind]=user"
+          text="Members"
+        />
         {/* End global nav */}
         <SidebarDivider />
         <SidebarScrollWrapper>

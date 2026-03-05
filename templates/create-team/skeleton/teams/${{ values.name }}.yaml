@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: ${{ values.name }}
+  description: ${{ values.description }}
+spec:
+  type: ${{ values.type }}
+  profile:
+    displayName: ${{ values.displayName }}
+    email: ${{ values.email }}
+    picture: https://api.dicebear.com/7.x/identicon/svg?seed=${{ values.name }}
+  parent: ${{ values.parent }}
+  children: []

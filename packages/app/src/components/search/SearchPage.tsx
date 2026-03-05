@@ -97,13 +97,33 @@ const SearchPage = () => {
                 className={classes.filter}
                 label="Kind"
                 name="kind"
-                values={['Component', 'Template']}
+                values={async () => {
+                  const { items } = await catalogApi.getEntities({
+                    fields: ['kind'],
+                  });
+                  const kinds = [...new Set(items.map(e => e.kind))].sort();
+                  return kinds;
+                }}
               />
               <SearchFilter.Checkbox
                 className={classes.filter}
                 label="Lifecycle"
                 name="lifecycle"
-                values={['experimental', 'production']}
+                values={async () => {
+                  const { items } = await catalogApi.getEntities({
+                    fields: ['spec.lifecycle'],
+                  });
+                  const lifecycles = [
+                    ...new Set(
+                      items
+                        .map(
+                          e => (e.spec as any)?.lifecycle as string | undefined,
+                        )
+                        .filter((l): l is string => !!l),
+                    ),
+                  ].sort();
+                  return lifecycles;
+                }}
               />
             </Paper>
           </Grid>

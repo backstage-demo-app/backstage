@@ -12,9 +12,9 @@ metadata:
       icon: github
 spec:
   type: service
-  lifecycle: experimental
+  lifecycle: ${{ values.lifecycle }}
   owner: ${{ values.owner }}
-  system: demo-platform
+  system: ${{ values.system }}
   providesApis:
     - ${{ values.name }}-api
 ---
@@ -29,8 +29,8 @@ metadata:
     - spring-boot
 spec:
   type: openapi
-  lifecycle: experimental
+  lifecycle: ${{ values.lifecycle }}
   owner: ${{ values.owner }}
-  system: demo-platform
+  system: ${{ values.system }}
   definition:
     $text: http://localhost:${{ values.port }}/v3/api-docs.yaml

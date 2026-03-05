@@ -48,4 +48,4 @@ This demo showcases how [Backstage](https://backstage.io) serves as an Internal 
 
 ## GitHub Organization
 
-All repositories live under the [backstage-demo-app](https://github.com/backstage-demo-app) GitHub organization.
+All repositories live under the GitHub organization configured in your Backstage instance. Browse the catalog for the full list of services and their repositories.

@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: ${{ values.username }}
+  description: ${{ values.role }} — ${{ values.team }}
+spec:
+  profile:
+    displayName: ${{ values.displayName }}
+    email: ${{ values.email }}
+    picture: https://api.dicebear.com/7.x/avataaars/svg?seed=${{ values.username }}
+  memberOf: [${{ values.team }}]

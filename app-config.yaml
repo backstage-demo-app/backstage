@@ -1,9 +1,9 @@
 app:
-  title: Backstage Demo
-  baseUrl: http://localhost:3000
+  title: ${APP_TITLE}
+  baseUrl: ${APP_BASE_URL}
 
 organization:
-  name: Demo Organization
+  name: ${ORG_NAME}
 
 backend:
   # Used for enabling authentication, secret is shared by all backend plugins
@@ -12,7 +12,7 @@ backend:
   # auth:
   #   keys:
   #     - secret: ${BACKEND_SECRET}
-  baseUrl: http://localhost:7007
+  baseUrl: ${BACKEND_BASE_URL}
   listen:
     port: 7007
     # Uncomment the following host directive to bind to specific interfaces
@@ -22,7 +22,7 @@ backend:
     # Content-Security-Policy directives follow the Helmet format: https://helmetjs.github.io/#reference
     # Default Helmet Content-Security-Policy values can be removed by setting the key to false
   cors:
-    origin: http://localhost:3000
+    origin: ${APP_BASE_URL}
     methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
     credentials: true
   reading:
@@ -86,11 +86,11 @@ catalog:
     entityFilename: catalog-info.yaml
     pullRequestBranchName: backstage-integration
   rules:
-    - allow: [Component, System, API, Resource, Location]
+    - allow: [Component, System, API, Resource, Location, User, Group, Template]
   providers:
     github:
       backstageDemoOrg:
-        organization: 'backstage-demo-app'
+        organization: ${GITHUB_ORG}
         catalogPath: '/catalog-info.yaml'
         filters:
           branch: 'main'
@@ -98,13 +98,16 @@ catalog:
         schedule:
           frequency: { minutes: 5 }
           timeout: { minutes: 3 }
+      orgCatalog:
+        organization: ${GITHUB_ORG}
+        catalogPath: '/**/*.yaml'
+        filters:
+          branch: 'main'
+          repository: '^org-catalog$'
+        schedule:
+          frequency: { minutes: 2 }
+          timeout: { minutes: 3 }
   locations:
-    # Organization: teams and users
-    - type: file
-      target: ../../catalog/org.yaml
-      rules:
-        - allow: [User, Group]
-
     # System definition
     - type: file
       target: ../../catalog/apis.yaml
@@ -118,6 +121,14 @@ catalog:
         - allow: [Template]
     - type: file
       target: ../../templates/react-service/template.yaml
+      rules:
+        - allow: [Template]
+    - type: file
+      target: ../../templates/create-team/template.yaml
+      rules:
+        - allow: [Template]
+    - type: file
+      target: ../../templates/add-member/template.yaml
       rules:
         - allow: [Template]
 

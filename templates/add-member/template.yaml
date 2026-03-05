@@ -1,0 +1,91 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: add-member-template
+  title: Add Team Member
+  description: |
+    Add a new team member to the organization catalog.
+    The member will be added via a Pull Request to the org-catalog repository.
+  tags:
+    - organization
+    - member
+    - management
+spec:
+  owner: group:engineering
+  type: organization
+
+  parameters:
+    - title: Member Details
+      required:
+        - username
+        - displayName
+        - email
+        - team
+      properties:
+        username:
+          title: Username
+          type: string
+          description: Unique username (lowercase, hyphens allowed, e.g. "john-doe")
+          ui:autofocus: true
+          pattern: '^[a-z][a-z0-9-]*$'
+        displayName:
+          title: Full Name
+          type: string
+          description: Display name (e.g. "John Doe")
+        email:
+          title: Email
+          type: string
+          description: Work email address
+          ui:options:
+            inputType: email
+        role:
+          title: Role / Title
+          type: string
+          description: Job title or role (e.g. "Senior Backend Developer")
+          default: Developer
+        team:
+          title: Team
+          type: string
+          description: The team this member belongs to
+          ui:field: EntityPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+              spec.type: team
+            defaultKind: Group
+
+  steps:
+    - id: fetch-template
+      name: Generate Member Entity
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          username: ${{ parameters.username }}
+          displayName: ${{ parameters.displayName }}
+          email: ${{ parameters.email }}
+          role: ${{ parameters.role }}
+          team: ${{ parameters.team }}
+
+    - id: create-pr
+      name: Create Pull Request
+      action: publish:github:pull-request
+      input:
+        repoUrl: github.com?repo=org-catalog&owner=backstage-demo-app
+        branchName: add-member-${{ parameters.username }}
+        title: 'Add member: ${{ parameters.displayName }}'
+        description: |
+          This PR adds **${{ parameters.displayName }}** to the organization catalog.
+
+          - **Username:** `${{ parameters.username }}`
+          - **Role:** ${{ parameters.role }}
+          - **Team:** ${{ parameters.team }}
+          - **Email:** ${{ parameters.email }}
+
+          Created via Backstage Software Templates.
+
+  output:
+    links:
+      - title: Review & Merge Pull Request
+        url: ${{ steps['create-pr'].output.remoteUrl }}
+        icon: github

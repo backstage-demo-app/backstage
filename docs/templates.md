@@ -24,14 +24,14 @@ Creates a production-ready Spring Boot microservice with:
 
 ### Parameters
 
-| Parameter    | Description                          | Default |
-| ------------ | ------------------------------------ | ------- |
-| Name         | Service name                         | —       |
-| Description  | Service description                  | —       |
-| Owner        | Owning team (OwnerPicker)            | —       |
-| Java Version | 17 or 21                             | 21      |
-| Port         | Server port                          | 8080    |
-| Repository   | GitHub repo (backstage-demo-app org) | —       |
+| Parameter    | Description                  | Default |
+| ------------ | ---------------------------- | ------- |
+| Name         | Service name                 | —       |
+| Description  | Service description          | —       |
+| Owner        | Owning team (OwnerPicker)    | —       |
+| Java Version | 17 or 21                     | 21      |
+| Port         | Server port                  | 8080    |
+| Repository   | GitHub repo (configured org) | —       |
 
 ## React Service Template
 
@@ -48,13 +48,13 @@ Creates a modern React frontend application with:
 
 ### Parameters
 
-| Parameter   | Description                          | Default |
-| ----------- | ------------------------------------ | ------- |
-| Name        | Application name                     | —       |
-| Description | Application description              | —       |
-| Owner       | Owning team (OwnerPicker)            | —       |
-| Port        | Dev server port                      | 3001    |
-| Repository  | GitHub repo (backstage-demo-app org) | —       |
+| Parameter   | Description                  | Default |
+| ----------- | ---------------------------- | ------- |
+| Name        | Application name             | —       |
+| Description | Application description      | —       |
+| Owner       | Owning team (OwnerPicker)    | —       |
+| Port        | Dev server port              | 3001    |
+| Repository  | GitHub repo (configured org) | —       |
 
 ## How to Use
 
@@ -64,5 +64,5 @@ Creates a modern React frontend application with:
 4. Review and create
 5. The template will:
    - Scaffold the project files
-   - Push to a new GitHub repository under `backstage-demo-app`
+   - Push to a new GitHub repository under the configured organization
    - Register the component in the Backstage catalog

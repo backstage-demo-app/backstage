@@ -1,0 +1,100 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: create-team-template
+  title: Create Team
+  description: |
+    Create a new engineering team and add it to the organization catalog.
+    The team will be added via a Pull Request to the org-catalog repository.
+  tags:
+    - organization
+    - team
+    - management
+spec:
+  owner: group:engineering
+  type: organization
+
+  parameters:
+    - title: Team Details
+      required:
+        - name
+        - displayName
+        - description
+        - email
+      properties:
+        name:
+          title: Team ID
+          type: string
+          description: Unique identifier for the team (lowercase, hyphens allowed)
+          ui:autofocus: true
+          pattern: '^[a-z][a-z0-9-]*$'
+        displayName:
+          title: Display Name
+          type: string
+          description: Human-readable team name (e.g. "PayBusters")
+        description:
+          title: Description
+          type: string
+          description: What this team is responsible for
+        email:
+          title: Team Email
+          type: string
+          description: Team contact email
+          ui:options:
+            inputType: email
+        type:
+          title: Group Type
+          type: string
+          description: Type of organizational group
+          default: team
+          enum:
+            - team
+            - department
+            - business-unit
+        parent:
+          title: Parent Group
+          type: string
+          description: Parent group in the org hierarchy
+          default: engineering
+          ui:field: EntityPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+            defaultKind: Group
+
+  steps:
+    - id: fetch-template
+      name: Generate Team Entity
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          displayName: ${{ parameters.displayName }}
+          description: ${{ parameters.description }}
+          email: ${{ parameters.email }}
+          type: ${{ parameters.type }}
+          parent: ${{ parameters.parent }}
+
+    - id: create-pr
+      name: Create Pull Request
+      action: publish:github:pull-request
+      input:
+        repoUrl: github.com?repo=org-catalog&owner=backstage-demo-app
+        branchName: add-team-${{ parameters.name }}
+        title: 'Add team: ${{ parameters.displayName }}'
+        description: |
+          This PR adds the **${{ parameters.displayName }}** team to the organization catalog.
+
+          - **Team ID:** `${{ parameters.name }}`
+          - **Type:** ${{ parameters.type }}
+          - **Parent:** ${{ parameters.parent }}
+          - **Email:** ${{ parameters.email }}
+
+          Created via Backstage Software Templates.
+
+  output:
+    links:
+      - title: Review & Merge Pull Request
+        url: ${{ steps['create-pr'].output.remoteUrl }}
+        icon: github
